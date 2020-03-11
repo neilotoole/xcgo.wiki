@@ -1,0 +1,35 @@
+## How to push changes to `neilotoole/xcgo`
+
+From the `xcgo` dir, verify that you can build a docker image locally:
+
+```shell script
+$ docker build . -t neilotoole/xcgo:latest
+$ docker run -it neilotoole/xcgo:latest go version  # verify that you have the desired go version:                                                                                                      
+go version go1.14 linux/amd64
+```
+
+Now push your local changes:
+
+```shell script
+# verify that you really want to add these changes
+$ git status 
+
+$ git add .
+$ git commit -m "message"
+$ git push
+
+# At this point, open a pull request to merge your changes into master
+
+# When your changes are merged into master:
+# Note: The following assumes that go1.14 is still the latest and greatest
+
+# tag the local latest changes as go1.14
+$ docker tag neilotoole/xcgo:go1.14 neilotoole/xcgo:go1.14
+$ docker push neilotoole/xcgo:go1.14
+
+# set neilotoole/go1.14 as the latest
+$ docker tag neilotoole/xcgo:go1.14 neilotoole/xcgo:latest
+$ docker push neilotoole/xcgo:latest
+```
+
+
