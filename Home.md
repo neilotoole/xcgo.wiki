@@ -5,7 +5,7 @@ See [docker hub](https://hub.docker.com/repository/registry-1.docker.io/neilotoo
 From the `xcgo` dir, verify that you can build a docker image locally:
 
 ```shell script
-$ docker build . -t neilotoole/xcgo:latest
+$ docker build . -t neilotoole/xcgo:latest --no-cache
 $ docker run -it neilotoole/xcgo:latest go version  # verify that you have the desired go version:                                                                                                      
 go version go1.14 linux/amd64
 ```
@@ -26,7 +26,7 @@ $ git push
 # Note: The following assumes that go1.14 is still the latest and greatest
 
 # Build and tag the local latest changes as go1.14
-$ docker build . -t neilotoole/xcgo:go1.14
+$ docker build . -t neilotoole/xcgo:go1.14 --no-cache
 $ docker tag neilotoole/xcgo:go1.14 neilotoole/xcgo:go1.14
 $ docker push neilotoole/xcgo:go1.14
 
