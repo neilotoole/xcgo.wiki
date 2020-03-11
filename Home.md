@@ -60,7 +60,7 @@ Then:
 
 ```shell script
 $ brew tap neilotoole/sqlitr && brew install sqlitr
-$ which sqlitr
+$ which sqlitr    # verify you're not accidentally using the $GOPATH/bin sqlitr
 /usr/local/bin/sqlitr
 $ sqlitr --version
 sqlitr 0.1.2  2020-03-11T11:22:48Z  7114890b5f7532143286362f6426063743fa502c
