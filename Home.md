@@ -1,5 +1,7 @@
 ## How to push changes to `neilotoole/xcgo`
 
+See [docker hub](https://hub.docker.com/repository/registry-1.docker.io/neilotoole/xcgo/tags).
+
 From the `xcgo` dir, verify that you can build a docker image locally:
 
 ```shell script
