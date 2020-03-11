@@ -13,9 +13,10 @@ go version go1.14 linux/amd64
 Now push your local changes:
 
 ```shell script
-# verify that you really want to add these changes
+# Verify that you really want to add these changes
 $ git status 
 
+# After you've checked git status, and you're really sure
 $ git add .
 $ git commit -m "message"
 $ git push
