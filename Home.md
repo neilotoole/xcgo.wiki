@@ -23,12 +23,12 @@ $ git push
 # When your changes are merged into master:
 # Note: The following assumes that go1.14 is still the latest and greatest
 
-# build and tag the local latest changes as go1.14
+# Build and tag the local latest changes as go1.14
 $ docker build . -t neilotoole/xcgo:go1.14
 $ docker tag neilotoole/xcgo:go1.14 neilotoole/xcgo:go1.14
 $ docker push neilotoole/xcgo:go1.14
 
-# set neilotoole/go1.14 as the latest
+# Set neilotoole/xcgo:go1.14 as the latest
 $ docker tag neilotoole/xcgo:go1.14 neilotoole/xcgo:latest
 $ docker push neilotoole/xcgo:latest
 ```
