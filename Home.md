@@ -23,7 +23,7 @@ $ git push
 
 # At this point, open a pull request to merge your changes into master
 
-# When your changes are merged into master:
+# After your changes are merged into master...
 # Note: The following assumes that go1.14 is still the latest and greatest
 
 # Build and tag the local latest changes as go1.14
