@@ -54,7 +54,7 @@ brews:
       name: homebrew-sqlitr
 ```
 
-Push changes to git, and tag (`git tag v0.1.2 && git push origin v0.1.2`). Then execute `./goreleaser-release.sh`. This will build everything, push a release to GitHub, and push a formula `sqlitr.rb` to `neilotoole/sqlitr`.
+Push changes to git, and tag (e.g. `git tag v0.1.2 && git push origin v0.1.2`). Then execute `./goreleaser-release.sh`. This will build everything, push a release to GitHub, and push a formula `sqlitr.rb` to `neilotoole/sqlitr`.
 
 Then:
 
