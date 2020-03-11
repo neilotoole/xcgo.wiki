@@ -55,3 +55,13 @@ brews:
 ```
 
 Push changes to git, and tag (`git tag v0.1.1 && git push origin v0.1.1`). Then execute `./goreleaser-release.sh`. This will build everything, push a release to GitHub, and push a formula `sqlitr.rb` to `neilotoole/sqlitr`.
+
+Then:
+
+```shell script
+$ brew tap neilotoole/sqlitr && brew install sqlitr
+$ which sqlitr
+/usr/local/bin/sqlitr
+$ sqlitr --version
+sqlitr 0.1.2  2020-03-11T11:22:48Z  7114890b5f7532143286362f6426063743fa502c
+```
