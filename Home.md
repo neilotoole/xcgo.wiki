@@ -84,6 +84,7 @@ As above with `brew`, push to git, tag, and `./goreleaser-release.sh`. This will
 Then (on Windows):
 
 ```shell script
-$ scoop install neilotoole/sq
+$ scoop bucket add sqlitr https://github.com/neilotoole/sqlitr
+$ scoop install sqlitr
 ```
 
