@@ -35,4 +35,23 @@ $ docker tag neilotoole/xcgo:go1.14 neilotoole/xcgo:latest
 $ docker push neilotoole/xcgo:latest
 ```
 
+## Creating a new `brew` formula
 
+For background, see the [brew docs](https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap). 
+In this case, we want to be able to install `neilotoole/sqlitr` via `brew`.
+
+First, create a [new repository](https://github.com/new) `neilotoole/homebrew-sqlitr`.
+
+Then, add the following to `.goreleaser.yml`:
+
+```yml
+brews:
+  -
+    homepage: "https://github.com/neilotoole/sqlitr"
+    description: "sqlitr is a trivial Go/CGo SQLite CLI"
+    github:
+      owner: neilotoole
+      name: homebrew-sqlitr
+```
+
+Push changes to git, and tag (`git tag v0.1.1 && git push origin v0.1.1`). Then execute `./goreleaser-release.sh`. This will build everything, push a release to GitHub, and push a formula `sqlitr.rb` to `neilotoole/sqlitr`.
