@@ -24,7 +24,7 @@ $ git push
 # Note: The following assumes that go1.14 is still the latest and greatest
 
 # tag the local latest changes as go1.14
-$ docker build . -t neilotoole/xcgo:latest
+$ docker build . -t neilotoole/xcgo:go1.14
 $ docker tag neilotoole/xcgo:go1.14 neilotoole/xcgo:go1.14
 $ docker push neilotoole/xcgo:go1.14
 
