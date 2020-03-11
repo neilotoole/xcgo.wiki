@@ -35,7 +35,7 @@ $ docker tag neilotoole/xcgo:go1.14 neilotoole/xcgo:latest
 $ docker push neilotoole/xcgo:latest
 ```
 
-## Creating a new `brew` formula
+## Adding `brew`
 
 For background, see the [brew docs](https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap). 
 In this case, we want to be able to install `neilotoole/sqlitr` via `brew`.
@@ -54,9 +54,9 @@ brews:
       name: homebrew-sqlitr
 ```
 
-Push changes to git, and tag (e.g. `git tag v0.1.2 && git push origin v0.1.2`). Then execute `./goreleaser-release.sh`. This will build everything, push a release to GitHub, and push a formula `sqlitr.rb` to `neilotoole/sqlitr`.
+Push changes to git, and tag (e.g. `git tag v0.1.2 && git push origin v0.1.2`). Then execute `./goreleaser-release.sh`. This will build everything, push a release to GitHub, and push a formula `sqlitr.rb` to `neilotoole/homebrew-sqlitr`.
 
-Then:
+Then (on macOS):
 
 ```shell script
 $ brew tap neilotoole/sqlitr && brew install sqlitr
@@ -65,3 +65,25 @@ $ which sqlitr    # verify you're not accidentally using the $GOPATH/bin sqlitr
 $ sqlitr --version
 sqlitr 0.1.2  2020-03-11T11:22:48Z  7114890b5f7532143286362f6426063743fa502c
 ```
+
+## Adding `scoop`
+
+Add the following to `.goreleaser.yml`:
+
+```yml
+scoop:
+  bucket:
+    owner: neilotoole
+    name: sqlitr
+  homepage: "https://github.com/neilotoole/sqlitr"
+  description: "sqlitr is a trivial Go/CGo SQLite CLI"
+```
+
+As above with `brew`, push to git, tag, and `./goreleaser-release.sh`. This will add `sqlitr.json` to `neilotole/sqlitr`.
+
+Then (on Windows):
+
+```shell script
+$ scoop install neilotoole/sq
+```
+
