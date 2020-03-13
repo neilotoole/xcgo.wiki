@@ -108,7 +108,7 @@ Password:
 
 Login successfully exported to '/Users/neilotoole/.snapcraft.login'. This can now be used with [...]
 ```
-You should now have `.snapcraft.login` in your home dir.
+You should now have a file `.snapcraft.login` in your home dir.
 
 ### Via `xcgo`
 The `xcgo` image has what you need to create your snapcraft login file.
@@ -129,4 +129,4 @@ We strongly recommend enabling multi-factor authentication: https://help.ubuntu.
 
 Login successfully exported to '/root/.snapcraft.login'. This can now be used with [...]
 ```
-Exit out of that container, and you should now have `.snapcraft.login` in your home dir.
+Exit out of that container, and you should now have a file `.snapcraft.login` in your home dir.
