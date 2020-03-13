@@ -92,12 +92,13 @@ $ scoop install sqlitr
 
 Publishing a `snap` is a PITA, no question about it.
 
-For background, see [this](https://snapcraft.io/docs/go-applications). To publish, you'll need a `snapcraft` login file, for which you'll need a `snapcraft.io` / `Ubuntu One` account. See the previous link to set up your account. You'll also need the `snapcraft` binary initially (you won't need it later once you've generated the login file). On macOS, you can just do `brew install snapcraft`. If you're on Ubuntu, `snapcraft` might already be installed, otherwise see the `snapcraft` docs on how to install it. If you're on Windows or some Linux distros, there might be no easy way to install `snapcraft`. In which case, `xcgo` to the rescue.
+For background, see [this](https://snapcraft.io/docs/go-applications). To publish, you'll need a `snapcraft` login file, for which you'll need a `snapcraft.io` / `Ubuntu One` account. See the previous link to set up your account. 
 
-### Export `snapcraft` login file
+### Export `snapcraft` Login File
+You'll need  need the `snapcraft` binary initially (you won't need it later once you've generated the login file). On macOS, you can just do `brew install snapcraft`. If you're on Ubuntu, `snapcraft` might already be installed, otherwise see the `snapcraft` docs on how to install it. If you're on Windows or some Linux distros, there might be no easy way to install `snapcraft`. In which case, `xcgo` to the rescue.
+
 
 #### With `snapcraft` already installed (typically macOS or Ubuntu)
-
 On your local dev machine, you'll run something like this:
 
 ```shell script
@@ -112,10 +113,11 @@ Login successfully exported to '/Users/neilotoole/.snapcraft.login'. This can no
 You should now have a file `.snapcraft.login` in your home dir.
 
 #### Via `xcgo`
-The `xcgo` image has what you need to create your snapcraft login file.
+Use the `xcgo` image to export the `snapcraft` login file to your host system.
 
 ```shell script
-# Touch the local file that xcgo will write to
+# Touch the local file that xcgo will write to, and then we'll mount that
+# empty file to the xcgo container
 $ touch ~/.snapcraft.login
 $ docker run -it -v "${HOME}/.snapcraft.login:/.snapcraft.login" neilotoole/xcgo:latest zsh
 
