@@ -106,11 +106,27 @@ If you do not have an Ubuntu One account, you can create one at https://snapcraf
 Email: neilotoole@apache.org
 Password:
 
-Login successfully exported to '/Users/neilotoole/.snapcraft.login'. [...]
+Login successfully exported to '/Users/neilotoole/.snapcraft.login'. This can now be used with [...]
 ```
+You should now have `.snapcraft.login` in your home dir.
 
 ### Via `xcgo`
+The `xcgo` image has what you need to create your snapcraft login file.
 
 ```shell script
-$ docker run
+# Touch the local file that xcgo will write to
+$ touch ~/.snapcraft.login
+$ docker run -it -v "${HOME}/.snapcraft.login:/root/.snapcraft.login" neilotoole/xcgo:latest zsh
+
+# You're now in the xcgo container, run snapcraft to export the login
+~ # snapcraft export-login ~/.snapcraft.login
+Enter your Ubuntu One e-mail address and password.
+If you do not have an Ubuntu One account, you can create one at https://snapcraft.io/account
+Email: neilotoole@apache.org
+Password:
+
+We strongly recommend enabling multi-factor authentication: https://help.ubuntu.com/community/SSO/FAQs/2FA
+
+Login successfully exported to '/root/.snapcraft.login'. This can now be used with [...]
 ```
+Exit out of that container, and you should now have `.snapcraft.login` in your home dir.
