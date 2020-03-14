@@ -41,3 +41,10 @@ We strongly recommend enabling multi-factor authentication: https://help.ubuntu.
 Login successfully exported to '/.snapcraft.login'. This can now be used with [...]
 ```
 Exit out of that container, and you should now have a file `.snapcraft.login` in your home dir.
+
+
+## Actually installing `sqlitr` via snap
+
+```shell script
+$ snap install --edge --devmode sqlitr
+```
