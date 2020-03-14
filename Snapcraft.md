@@ -42,9 +42,43 @@ Login successfully exported to '/.snapcraft.login'. This can now be used with [.
 ```
 Exit out of that container, and you should now have a file `.snapcraft.login` in your home dir.
 
+## Goreleaser
 
-## Actually installing `sqlitr` via snap
+Add the following to `.goreleaser.yml`:
+
+```yaml
+snapcrafts:
+    builds:
+      - build_linux
+    name: sqlitr
+    summary: "Trivial SQLite query tool to demonstrate neilotoole/xcgo"
+    description: |
+      sqlitr is a trivial query tool for SQLite. It was created as a demonstration for neilotoole/xcgo, which is a Go cross-compiling docker builder image.
+    grade: stable
+    confinement: strict
+    publish: true
+    license: MIT
+    base: core18
+    apps:
+      sqlitr:
+        plugs: ["home", "network"]
+```
+
+Then, publish the `snap` using `goreleaser` and the `neilotoole/xcgo` image:
 
 ```shell script
-$ snap install --edge --devmode sqlitr
+docker run --rm --privileged \
+-v $(pwd):/go/src/github.com/neilotoole/sqlitr \
+-v /var/run/docker.sock:/var/run/docker.sock \
+-v "${HOME}/.snapcraft.login":/.snapcraft.login \
+-w /go/src/github.com/neilotoole/sqlitr \
+neilotoole/xcgo:latest goreleaser --rm-dist
+```
+
+
+## Finally, installing sqlitr via snap
+
+```shell script
+$ snap install sqlitr
+$ sqlitr --version
 ```
