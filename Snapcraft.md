@@ -76,7 +76,7 @@ neilotoole/xcgo:latest goreleaser --rm-dist
 ```
 
 
-## Finally, installing sqlitr via snap
+## Finally, install sqlitr via snap
 
 ```shell script
 $ snap install sqlitr
