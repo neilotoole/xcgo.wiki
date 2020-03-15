@@ -137,25 +137,22 @@ neilotoole/xcgo:latest goreleaser --rm-dist
 
 Again, see the [neilotoole/sqlitr](https://github.com/neilotoole/sqlitr) example project for more.
 
-## `xcgo` Parameterization
-There are a few 
+## Parameterization
+Some params that can be passed to `xcgo` (as args to `docker run`):
 
+- **Docker:** `-e DOCKER_USERNAME=X -e DOCKER_PASSWORD=X`
+	
+	When present, `xcgo`'s `entrypoint.sh` performs a `docker login`.
+	Supply `-e DOCKER_REGISTRY=X` to use a registry other than Docker Hub.
+	
+- **GitHub:** `-e GITHUB_TOKEN=X` or `-e GORELEASER_GITHUB_TOKEN=X`
 
+	Used to publish artifacts to GitHub (e.g. by `goreleaser`).
 
-> Note: much of the `xcgo` container parameterization effectively feeds `goreleaser`. 
+- **Snapcraft:** `-v "${HOME}/.snapcraft.login":/.snapcraft.login`
 
-```
--e GITHUB_TOKEN=X
-# or
--e GORELEASER_GITHUB_TOKEN=X
-
-# docker registry (typically docker hub)
--e DOCKER_USERNAME=X -e DOCKER_PASSWORD=X -e DOCKER_REGISTRY=X
-
-# snapcraft
--v "${HOME}/.snapcraft.login":/.snapcraft.login
-# optionally 
--e SNAPCRAFT_LOGIN_FILE=/some/where/.snapcraft.login
-
-```
-
+	When `/.snapcraft.login` is present in the `xcgo` container, `entrypoint.sh`
+	performs a `snapcraft` login. This enables uses of `snapcraft`, e.g. by `goreleaser`
+	to publish a `snap`.
+	Supply `-e SNAPCRAFT_LOGIN_FILE=/other/place/.snapcraft.login` to specify an
+	alternative mount location for the login file. See the [wiki](https://github.com/neilotoole/xcgo/wiki/Snapcraft) for more.
