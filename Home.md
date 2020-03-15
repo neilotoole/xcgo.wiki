@@ -93,8 +93,6 @@ $ docker run --rm --privileged \
 -v /var/run/docker.sock:/var/run/docker.sock \
 -w /go/src/github.com/neilotoole/sqlitr \
 neilotoole/xcgo:latest goreleaser --snapshot --rm-dist
-
-$ tree ./dist
 ```
 
 The above will build that CGo project via `goreleaser` with binaries for macOS, Linux, and Windows.
