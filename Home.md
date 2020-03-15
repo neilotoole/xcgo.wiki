@@ -159,24 +159,3 @@ There are a few
 
 ```
 
-
-## Feedback, issues, changes
-
-Open a GitHub [issue](https://github.com/neilotoole/xcgo/issues). Also, see the [wiki](https://github.com/neilotoole/xcgo/wiki).
-
-## Related Projects
-
-Comments for related projects are as of `2020-03-11`:
-
-- [Offical golang image](https://hub.docker.com/_/golang): doesn't support CGo
-- [mailchain/goreleaser-xcgo](https://github.com/mailchain/goreleaser-xcgo): doesn't support `go1.14` or `snap`
-- [docker/golang-cross](https://github.com/docker/golang-cross): doesn't support `go1.14` or `snap`
-
-## Acknowledgments
-
-- [mailchain/goreleaser-xcgo](https://github.com/mailchain/goreleaser-xcgo): this was the original starting point for `xcgo`. 
-- [tpoechtrager/osxcross](https://github.com/tpoechtrager/osxcross): utterly fundamental to the `macOS` capabilities.
-- [goreleaser](https://goreleaser.com): obviously core to `xcgo`'s mission. 
-- [docker/golang-cross](https://github.com/docker/golang-cross)
-- [mattn/sqlite3](https://github.com/mattn/sqlite3)
-- Many others, see [sqlitr/go.mod](https://github.com/neilotoole/sqlitr/blob/master/go.mod) at a minimum. If anybody has been omitted from this list, please [open an issue](https://github.com/neilotoole/xcgo/issues/new).
