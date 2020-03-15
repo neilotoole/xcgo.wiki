@@ -1,19 +1,12 @@
 `xcgo` is a maximalist Docker image for cross-compiling and
-releasing/distrubting CGo-enabled Go/Golang applications. It can build
+releasing/distributing CGo-enabled Go/Golang applications. At this time, it can build and dist
 macOS, Windows and Linux CGo projects for arch `amd64`.
-
-> No effort has yet been made to provide support for other
-> archs such as `386` (or for an OS beyond the three big ones),
-> but pull requests are welcome.
-
-> Also, no effort has been made to make this image slim. `xcgo` by mission is
-> maximalist (`3GB+` image), but it seems highly likely the `Dockerfile` can be slimmed down. Again, pull requests are welcome.
 
 `xcgo` has what gophers crave:
 
 - `go 1.14`
-- `macOS SDK 10.15` Catalina
-- `docker` CLI
+- `OSX SDK` Catalina / `macOS 10.15`
+- `docker`
 - `snapcraft`
 - `goreleaser`
 - `golangci-lint`
@@ -21,9 +14,18 @@ macOS, Windows and Linux CGo projects for arch `amd64`.
 - `zsh` and `oh-my-zsh`
 - and a bunch of other stuff.
 
-There's a companion example project ([neilotoole/sqlitr](https://github.com/neilotoole/sqlitr)) that was created explicitly to demonstrate `xcgo`, that's the best place to start. It demonstrates pretty much the entire array of `xcgo`'s capabilities: it releases to `brew`, `scoop`, `snap`, Docker Hub, GitHub, etc.
+The primary source of documentation for `xcgo` is the [wiki](https://github.com/neilotoole/xcgo/wiki). Start there. There's a companion example project ([neilotoole/sqlitr](https://github.com/neilotoole/sqlitr)) that was created explicitly to exhibit `xcgo`: it demonstrates pretty much the entire array of `xcgo`'s capabilities, showing how to release to `brew`, `scoop`, `snap`, Docker Hub, GitHub, etc. The `neilotoole/xcgo` images are published to [Docker Hub](https://hub.docker.com/repository/docker/neilotoole/xcgo).
 
-You can test the `xcgo` image with:
+> Note: No effort has yet been made to provide support for other
+> archs such as `386` (or for an OS beyond the typical three),
+> but pull requests are welcome. Note also that no effort has been
+> made to make this image slim. `xcgo` by mission is
+> maximalist (it's a 3GB+ image), but I'm sure the `Dockerfile` 
+> can be slimmed down. Again, pull requests are welcome.
+
+## Usage
+
+You can test `xcgo` with:
 
 ```shell script
 $ docker run -it neilotoole/xcgo:latest go version
@@ -38,9 +40,9 @@ $ docker run -it neilotoole/xcgo:latest zsh
 
 `xcgo` doesn't prescribe a particular usage approach. Some possibilities:
 
-- Launch a container shell session, clone your repo, and build (or even edit) within the container. 
+- Launch a container shell session, clone your repo, and build (or even edit and do all your work) within the container. 
 - Mount your local repo into the container, shell in, and build from within the container.
-- Invoke `xcgo` with `goreleaser` (local repo mounted) -- this is pretty typical.
+- With local repo mounted, invoke `xcgo` with `goreleaser`: this is pretty typical.
 
 Let's look at a few of these approaches:
 
