@@ -98,7 +98,7 @@ neilotoole/xcgo:latest goreleaser --snapshot --rm-dist
 The above will build that CGo project via `goreleaser` with binaries for macOS, Linux, and Windows.
 
 ```shell script
-$ tree ./dist
+$ tree ./dist                                                                           130   master
 ./dist
 ├── build_linux_linux_amd64
 │   └── sqlitr
@@ -108,16 +108,24 @@ $ tree ./dist
 │   └── sqlitr.exe
 ├── checksums.txt
 ├── config.yaml
-├── sqlitr.rb
-├── sqlitr_0.1.10_darwin_amd64.tar.gz
-├── sqlitr_0.1.10_linux_amd64
+├── goreleaserdocker393975300
+│   ├── Dockerfile
+│   ├── LICENSE
+│   ├── README.md
+│   ├── sqlitr
+│   └── testdata
+│       └── example.sqlite
+├── sqlitr_v0.1.23-snapshot_darwin_amd64.tar.gz
+├── sqlitr_v0.1.23-snapshot_linux_amd64
 │   └── prime
 │       ├── meta
 │       │   └── snap.yaml
 │       └── sqlitr
-├── sqlitr_0.1.10_linux_amd64.snap
-├── sqlitr_0.1.10_linux_amd64.tar.gz
-└── sqlitr_0.1.10_windows_amd64.zip
+├── sqlitr_v0.1.23-snapshot_linux_amd64.deb
+├── sqlitr_v0.1.23-snapshot_linux_amd64.rpm
+├── sqlitr_v0.1.23-snapshot_linux_amd64.snap
+├── sqlitr_v0.1.23-snapshot_linux_amd64.tar.gz
+└── sqlitr_v0.1.23-snapshot_windows_amd64.zip
 ```
 
 The above example uses `goreleaser --snapshot`. To actually publish artifacts (`brew`, `scoop`, `snap`, `dockerhub`, etc), you need to inject appropriate secrets into the `xcgo` container. In this next example we pass secrets for GitHub, `docker`, and `snapcraft`.
