@@ -1,5 +1,3 @@
-# neilotoole/xcgo
-
 `xcgo` is a maximalist Docker image for cross-compiling and
 releasing/distrubting CGo-enabled Go/Golang applications. It can build
 macOS, Windows and Linux CGo projects for arch `amd64`.
@@ -25,7 +23,14 @@ macOS, Windows and Linux CGo projects for arch `amd64`.
 
 There's a companion example project ([neilotoole/sqlitr](https://github.com/neilotoole/sqlitr)) that was created explicitly to demonstrate `xcgo`, that's the best place to start. It demonstrates pretty much the entire array of `xcgo`'s capabilities: it releases to `brew`, `scoop`, `snap`, Docker Hub, GitHub, etc.
 
-To play around with the `xcgo` image, launch into zsh:
+You can test the `xcgo` image with:
+
+```shell script
+$ docker run -it neilotoole/xcgo:latest go version
+go version go1.14 linux/amd64
+```
+
+To play around in the container, launch into a shell:
 
 ```shell script
 $ docker run -it neilotoole/xcgo:latest zsh
@@ -175,4 +180,3 @@ Comments for related projects are as of `2020-03-11`:
 - [docker/golang-cross](https://github.com/docker/golang-cross)
 - [mattn/sqlite3](https://github.com/mattn/sqlite3)
 - Many others, see [sqlitr/go.mod](https://github.com/neilotoole/sqlitr/blob/master/go.mod) at a minimum. If anybody has been omitted from this list, please [open an issue](https://github.com/neilotoole/xcgo/issues/new).
-
