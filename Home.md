@@ -46,7 +46,7 @@ $ docker run -it neilotoole/xcgo:latest zsh
 
 Let's look at a few of these approaches:
 
-## `go build` inside container
+## Example: `go build` inside container
 
 From inside the docker container, we'll build (`amd64`) binaries for macOS, Linux, and Windows.
 
@@ -56,7 +56,7 @@ $ GOOS=darwin GOARCH=amd64 CC=o64-clang CXX=o64-clang++ go build -o dist/darwin_
 $ GOOS=linux GOARCH=amd64 go build -o dist/linux_amd64/sqlitr
 $ GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ go build -o dist/windows_amd64/sqlitr.exe
 ```
-You should end up with these:
+You should end up with something like this:
 
 ```shell script
 $ tree ./dist
@@ -79,7 +79,7 @@ Running `file` on each of the binaries:
 
 > Note that the linux binary listed above is dynamically linked. There are additional steps you can take to statically link instead (useful if you're distributing on an Alpine image for example). See [sqlitr .goreleaser.yml](https://github.com/neilotoole/sqlitr/blob/master/.goreleaser.yml) `build_linux` section.
 
-## `goreleaser`
+## Example: `goreleaser`
 
 Quite possibly you'll want to use `xcgo` in conjunction 
 with [goreleaser](http://goreleaser.com). 
