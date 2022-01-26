@@ -15,7 +15,7 @@ From the `xcgo` dir, verify that you can build a docker image locally:
 
 ```shell script
 $ docker build . -t neilotoole/xcgo:latest --no-cache
-$ docker run -it neilotoole/xcgo:latest go version  # verify that you have the desired go version:                                                                                                      
+$ docker run -it neilotoole/xcgo:latest go version  # verify that you have the desired go version                                                                                                   
 go version go1.14 linux/amd64
 ```
 
